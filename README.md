@@ -185,6 +185,8 @@ Offline tests use synthetic fixtures and injected fetches. The [live acceptance 
 
 Set `ELHACKER_LIVE_REPORT` to a local output path to save a compact live report. Reports record checks and provenance rather than republishing complete forum conversations. See the [access investigation](docs/access-research.md) and [feature rationale](docs/feature-research.md) for source evidence and known upstream behavior.
 
+Repair verification on **2026-12-06, 19:30 UTC** passed all **21 real stdio live acceptance checks** against the rebuilt server. A separate fresh `search_forum` request with `query: "HTTP"`, `boardIds: [83]` and `sort: "relevance"` returned `SEARCH_REJECTED` with the exact native reason `¿Olvidaste escribir lo que se buscará?`; the response source URL retained `search=HTTP`. The offline suite passed **107/107 tests**, including active/queued SDK cancellation and coalesced-caller isolation. These are dated observations, not a future availability guarantee.
+
 ## Limitations and source handling
 
 The forum uses older, unversioned SMF HTML. Layout, guest access and native search behavior can change without notice. A normal page can include Cloudflare scripts; a genuine challenge, login requirement or parsing failure is reported explicitly. This project does not bypass those restrictions.

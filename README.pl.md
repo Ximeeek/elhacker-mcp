@@ -178,6 +178,8 @@ Testy offline używają syntetycznych przykładów i podstawionego transportu. [
 
 `ELHACKER_LIVE_REPORT` może wskazywać lokalną ścieżkę zapisu zwięzłego raportu. Raport zapisuje wyniki sprawdzeń i pochodzenie danych, bez ponownego publikowania całych rozmów. Szczegóły źródeł i zachowania forum opisują [badanie dostępu](docs/access-research.md) oraz [uzasadnienie funkcji](docs/feature-research.md).
 
+Weryfikacja napraw **2026-12-06 o 19:30 UTC** zakończyła się powodzeniem wszystkich **21 sprawdzeń live przez rzeczywiste stdio** przebudowanego serwera. Osobne świeże wywołanie `search_forum` z `query: "HTTP"`, `boardIds: [83]` i `sort: "relevance"` zwróciło `SEARCH_REJECTED` z dokładnym powodem forum `¿Olvidaste escribir lo que se buscará?`; adres źródła nadal zawierał `search=HTTP`. Zestaw offline zaliczył **107/107 testów**, w tym anulowanie SDK w kolejce i podczas pobierania oraz izolację odbiorców współdzielonego odczytu. Są to datowane obserwacje, a nie gwarancja przyszłej dostępności.
+
 ## Ograniczenia i traktowanie źródeł
 
 Forum korzysta ze starszego, niewersjonowanego HTML SMF. Układ, uprawnienia gości i wyszukiwarka mogą się zmienić bez zapowiedzi. Poprawna strona może zawierać skrypty Cloudflare; rzeczywista weryfikacja, wymóg logowania lub błąd parsowania pozostają jawnym błędem. Projekt nie obchodzi tych ograniczeń.
