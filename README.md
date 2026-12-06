@@ -101,6 +101,8 @@ The final example addresses one public historical message. Its presence is usefu
 - **Search result dates refer to the topic's opening date.** `topicPublished` and `topicAuthor` describe that topic. The matching-message author is separate, and `messagePublished` is unknown in search results. Call `read_post` for the exact reply's original timestamp.
 - Native search may cap results, become unavailable or apply guest restrictions. No exhaustive corpus count or guaranteed operator quota is claimed.
 
+Native search validation failures return `SEARCH_REJECTED` with a bounded, untrusted `details.upstreamReason` and its source URL. Unknown result markup remains `SEARCH_UNAVAILABLE`; neither case is an empty successful search. Bare `HTTP` has been rejected by native guest search, so curated plans use `cabeceras HTTP` and qualify an exact original `HTTP` input. Submitted queries are never silently replaced or retried with different terms.
+
 ## Pagination, content windows and provenance
 
 `start` is an **item offset**, not a page number. Follow `pagination.nextOffset` rather than incrementing by one. Public defaults observed during compatibility research were 45 topics per board page, 10 messages per topic page and 25 search results per page. These are observations, not operator guarantees; native navigation provides continuation information. `pageSizeSource` distinguishes a step derived from native links from an observed-default fallback.
@@ -194,5 +196,3 @@ Report implementation vulnerabilities through [SECURITY.md](SECURITY.md). Contri
 ## License
 
 MIT. Copyright Ximeeek. Forum material remains attributable to its respective authors. This project is not affiliated with or endorsed by elhacker.net.
-
-Native search validation failures return `SEARCH_REJECTED` with a bounded, untrusted `details.upstreamReason` and its source URL. Unknown result markup remains `SEARCH_UNAVAILABLE`; neither case is an empty successful search. Bare `HTTP` has been rejected by native guest search, so curated plans use `cabeceras HTTP` and qualify an exact original `HTTP` input. Submitted queries are never silently replaced or retried with different terms.

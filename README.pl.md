@@ -94,6 +94,8 @@ Ostatni przykład wskazuje publiczną historyczną wiadomość użyteczną do sp
 - **Data w wynikach wyszukiwania opisuje początek tematu.** `topicPublished` i `topicAuthor` dotyczą tematu. Autor znalezionej wiadomości jest osobnym polem, a `messagePublished` pozostaje nieznane. Dokładną datę odpowiedzi ustala `read_post`.
 - Natywna wyszukiwarka może ograniczać liczbę dopasowań, być niedostępna albo stosować ograniczenia dla gości. MCP nie deklaruje kompletnej liczby wyników ani gwarantowanego limitu operatora.
 
+Odrzucenie wyszukiwania przez natywny formularz zwraca `SEARCH_REJECTED` z ograniczonym, niezaufanym tekstem `details.upstreamReason` i adresem źródła. Nierozpoznany układ wyników nadal zwraca `SEARCH_UNAVAILABLE`; żaden z tych błędów nie oznacza pustego wyniku. Sam termin `HTTP` był odrzucany przez wyszukiwanie gościa, dlatego plan proponuje `cabeceras HTTP` i opisuje ograniczenie dla oryginalnego wejścia `HTTP`. Zapytania nie są automatycznie zamieniane ani ponawiane z innymi słowami.
+
 ## Strony, okna treści i pochodzenie danych
 
 `start` to **przesunięcie elementów**, nie numer strony. Korzystaj z `pagination.nextOffset`, zamiast zwiększać wartość o jeden. Podczas sprawdzeń zaobserwowano domyślnie 45 tematów na stronę działu, 10 wiadomości na stronę tematu i 25 wyników wyszukiwania. Nie są to gwarancje operatora; informacje o kontynuacji pochodzą z nawigacji forum. `pageSizeSource` rozróżnia krok wyznaczony z natywnych linków od awaryjnej wartości opartej na zaobserwowanym domyślnym rozmiarze.
@@ -139,7 +141,7 @@ Ustawienia pochodzą ze środowiska procesu. **Pliki `.env` nie są wczytywane a
 | `ELHACKER_MAX_CACHE_ENTRIES` | `100` | `0–500`; zero wyłącza zapis do cache |
 | `ELHACKER_USER_AGENT` | `elhacker-mcp/0.1.0 (read-only public research)` | Do 256 znaków, bez znaków sterujących |
 
-Żądania są wykonywane kolejno, z odstępem obejmującym także przekierowania. Jeden odczyt strony może wymagać kilku żądań. Timeout dotyczy pojedynczej próby, nie całej sesji MCP. Domyślne 1,5 sekundy to ustawienie lokalne, **nie deklaracja, że forum dopuszcza 40 żądań na minutę**. HTTP 429 i odpowiednie błędy 5xx mają ograniczone ponowienia. `Retry-After` ustanawia wspólny okres oczekiwania. Długi wymagany odstęp jest zwracany do klienta zamiast nieograniczonego uśpienia procesu.
+Żądania są wykonywane kolejno, z odstępem obejmującym także przekierowania. Jeden odczyt strony może wymagać kilku żądań. Timeout odczytu obejmuje kolejkę, odstępy, przekierowania, ponowienia i pobranie treści; maksymalny budżet wynosi 75 sekund także przy wyższej wartości konfiguracji. Każde wywołanie MCP ma również wspólny limit 75 sekund dla wszystkich składowych odczytów. Anulowanie usuwa oczekujące zadania i przerywa aktywne żądanie lub strumień, gdy nie pozostał inny odbiorca współdzielonego odczytu. Anulowanie jednego odbiorcy nie przerywa odczytu pozostałym. Odczyt zbiorczy zachowuje pobrane strony, oznacza błąd i zwraca `coverage.stoppedReason`, `unattemptedInputs` oraz kontynuację; po timeout lub anulowaniu kontynuacja ponawia przerwany temat przed pozostałymi. Domyślne 1,5 sekundy to ustawienie lokalne, **nie deklaracja, że forum dopuszcza 40 żądań na minutę**. HTTP 429 i odpowiednie błędy 5xx mają ograniczone ponowienia. `Retry-After` ustanawia wspólny okres oczekiwania. Długi wymagany odstęp jest zwracany do klienta zamiast nieograniczonego uśpienia procesu.
 
 Transport dopuszcza do 32 oczekujących różnych odczytów i do trzech sprawdzonych przekierowań. Pobieranie pozostaje na stałej domenie forum oraz dozwolonych publicznych trasach GET. Sesje logowania i cookies nie są przechowywane.
 
@@ -187,5 +189,3 @@ Błędy bezpieczeństwa implementacji zgłaszaj zgodnie z [SECURITY.md](SECURITY
 ## Licencja
 
 MIT. Prawa autorskie do kodu: Ximeeek. Materiały forum pozostają przypisane ich autorom. Projekt nie jest powiązany z elhacker.net ani przez ten serwis zatwierdzony.
-
-Odrzucenie wyszukiwania przez natywny formularz zwraca `SEARCH_REJECTED` z ograniczonym, niezaufanym tekstem `details.upstreamReason` i adresem ?r?d?a. Nierozpoznany uk?ad wynik?w nadal zwraca `SEARCH_UNAVAILABLE`; ?aden z tych b??d?w nie oznacza pustego wyniku. Sam termin `HTTP` by? odrzucany przez wyszukiwanie go?cia, dlatego plan proponuje `cabeceras HTTP` i opisuje ograniczenie dla oryginalnego wej?cia `HTTP`. Zapytania nie s? automatycznie zamieniane ani ponawiane z innymi s?owami.
