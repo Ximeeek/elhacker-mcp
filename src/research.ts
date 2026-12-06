@@ -102,10 +102,11 @@ const baseReferences = [
 ];
 
 export function planResearch(topic: string) {
-  if (typeof topic !== 'string' || !topic.trim() || topic.trim().length > 300) {
-    throw new ForumError('INVALID_ARGUMENT', 'Research topic must contain 1 to 300 characters.');
+  if (typeof topic !== 'string') throw new ForumError('INVALID_ARGUMENT', 'Research topic must contain 1 to 300 letters or numbers.');
+  const clean = topic.replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/gu, ' ').trim();
+  if (!clean || !/[\p{L}\p{N}]/u.test(clean) || clean.length > 300) {
+    throw new ForumError('INVALID_ARGUMENT', 'Research topic must contain 1 to 300 letters or numbers.');
   }
-  const clean = topic.trim();
   const normalized = clean.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
   const matched = areas.filter(area => area.match.test(normalized));
   const selected = matched.length ? matched : [areas.find(area => area.key === 'reporting')!];

@@ -126,6 +126,23 @@ test('research plans remain bounded curated data with primary references', () =>
   assert.equal(planResearch('prompt injection').matchedAreas.includes('sql-injection'), false);
 });
 
+test('research planning normalizes control characters and rejects control-only input', () => {
+  const plan = planResearch('  XSS\u0000\tIDOR\n');
+  assert.equal(plan.topic, 'XSS IDOR');
+  assert.doesNotMatch(plan.topic, /[\p{Cc}\p{Cf}]/u);
+  for (const topic of ['\u0000', '\u200b', '\u0000\u0009\u000a']) assert.throws(() => planResearch(topic), { code: 'INVALID_ARGUMENT' });
+});
+
+test('research planning returns normalized control-free MCP data and structured validation errors', async () => {
+  const result = await toolResult(() => planResearch('XSS\u0000\tIDOR\n'));
+  assert.equal(result.structuredContent.ok, true);
+  assert.equal((result.structuredContent.data as any).topic, 'XSS IDOR');
+  assert.doesNotMatch((result.structuredContent.data as any).topic, /[\p{Cc}\p{Cf}]/u);
+  const invalid = await toolResult(() => planResearch('\u0000'));
+  assert.equal(invalid.structuredContent.ok, false);
+  assert.equal((invalid.structuredContent.error as any).code, 'INVALID_ARGUMENT');
+});
+
 test('creating an MCP server performs no network request', async () => {
   const { server, http } = createServer(loadConfig({}));
   assert.equal(http.status().networkRequests, 0);
