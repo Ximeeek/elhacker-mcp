@@ -121,6 +121,19 @@ export function parseBoard(html: string, sourceUrl: string, start = 0) {
   return { title, topics, pagination: pagination($, 'board', start), countSemantics: 'replies excludes the opening message; lastPost is not the original publication date' };
 }
 export type ParsedMessage = { id: number; url: string; ordinal: number | null; subject: string; author: ReturnType<typeof author>; published: ForumDate; modifiedRaw: string | null; body: Body };
+function editAnnotation($: CheerioAPI, area: Selection): string | null {
+  const marker = /[uú]ltima modificaci[oó]n/i;
+  const selector = '[id^="modified_"], .smalltext, i';
+  // Cheerio.text() concatenates every matched node, including nested matches.
+  // Select one innermost edit-bearing node, never the whole metadata row.
+  const candidates = area.find(selector).filter((_, element) => marker.test($(element).text()));
+  const node = candidates.filter((_, element) => !$(element).find(selector).toArray().some(child => marker.test($(child).text()))).first();
+  if (!node.length) return null;
+  const raw = clean(node.text());
+  // The native annotation is delimited; presence controls can be siblings
+  // within the same smalltext container and must not enter its provenance.
+  return /«\s*[uú]ltima modificaci[oó]n\b[^»]*»/i.exec(raw)?.[0] ?? raw;
+}
 export function parseTopic(html: string, sourceUrl: string, topicId: number, start = 0) {
   const $ = load(html); pageError($);
   const messages: ParsedMessage[] = [], seen = new Set<number>();
@@ -132,8 +145,8 @@ export function parseTopic(html: string, sourceUrl: string, topicId: number, sta
     const messageId = Number(match[1]); if (seen.has(messageId)) return; seen.add(messageId);
     const dateText = clean(header.find('.smalltext').first().text());
     const ordinalMatch = /Respuesta\s*#(\d+)/i.exec(dateText);
-    const modified = clean(row.next('tr').find('.smalltext').text());
-    messages.push({ id: messageId, url: publicLink(href, sourceUrl)!, ordinal: ordinalMatch ? Number(ordinalMatch[1]) : /\ben:/i.test(dateText) ? 0 : null, subject: clean(link.text()), author: author($, row.children('td').first()), published: forumDate(dateText), modifiedRaw: /[uú]ltima modificaci[oó]n/i.test(modified) ? modified : null, body: parseBody($(e).html() ?? '', sourceUrl) });
+    const modified = editAnnotation($, row.next('tr'));
+    messages.push({ id: messageId, url: publicLink(href, sourceUrl)!, ordinal: ordinalMatch ? Number(ordinalMatch[1]) : /\ben:/i.test(dateText) ? 0 : null, subject: clean(link.text()), author: author($, row.children('td').first()), published: forumDate(dateText), modifiedRaw: modified, body: parseBody($(e).html() ?? '', sourceUrl) });
   });
   if (!messages.length) throw new ForumError('PARSE_ERROR', 'No identifiable public messages were found; the topic may be inaccessible or its markup changed.');
   const actual = messages[0]?.ordinal ?? start;
