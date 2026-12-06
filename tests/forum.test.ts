@@ -66,6 +66,14 @@ test('conflicting message/page selections fail before a request', async () => {
   assert.equal(calls.length, 0);
 });
 
+test('contradictory URL selectors fail before retrieving or attributing another message', async () => {
+  const { client, calls } = mock();
+  await assert.rejects(client.readPost({ topic: 'https://foro.elhacker.net/index.php?topic=1.msg11#msg12' }), { code: 'INVALID_URL' });
+  await assert.rejects(client.readTopic({ topic: 'https://foro.elhacker.net/index.php?topic=1.0;topic=2.0' }), { code: 'INVALID_URL' });
+  await assert.rejects(client.listTopics({ board: 'https://foro.elhacker.net/index.php?board=83.0&board=7.0' }), { code: 'INVALID_URL' });
+  assert.equal(calls.length, 0);
+});
+
 test('long-post offsets advance and out-of-range offsets are explicit', async () => {
   const { client } = mock();
   const result = await client.readPost({ topic: 1, contentOffset: 450, maxContentChars: 100 });

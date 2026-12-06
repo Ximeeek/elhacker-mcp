@@ -44,6 +44,30 @@ test('topic and board inputs reject off-origin URLs, credentials, actions and lo
   assert.equal(topicIdFromLink('https://evil.test/example-t271199.0.html'), null);
 });
 
+test('topic references reject conflicting markers, duplicate selectors and unsupported fragments', () => {
+  const invalid = [
+    '/index.php?topic=123.msg456#msg789',
+    '/index.php?topic=123.0;topic=999.0',
+    '/index.php?topic=123.0&topic=123.0',
+    '/index.php?topic=123.msg456#anything',
+    '/test-t123.0.html;msg456#msg789',
+    '/test-t123.msg456.html;msg789#msg456',
+    '/test-t123.msg456.html;msg456;msg456',
+    '/test-t123.0.html?topic=123.0',
+    '/test-t123.0.html?topic=999.0',
+    '/test-t123.0.html#new',
+  ];
+  for (const path of invalid) assert.throws(() => topicReference('https://foro.elhacker.net' + path), { code: 'INVALID_URL' }, path);
+  assert.deepEqual(topicReference('https://foro.elhacker.net/test-t123.msg456.html;msg456#msg456'), { id: 123, offset: 0, messageId: 456 });
+  assert.deepEqual(topicReference('https://foro.elhacker.net/index.php?topic=123.0#msg456'), { id: 123, offset: 0, messageId: 456 });
+  assert.deepEqual(topicReference('https://foro.elhacker.net/test-t123.0.html;msg0456#msg456'), { id: 123, offset: 0, messageId: 456 });
+});
+
+test('board references reject duplicate selectors, redundant friendly selectors and fragments', () => {
+  const invalid = ['/index.php?board=83.0;board=7.0', '/index.php?board=83.0&board=83.0', '/nivel_web-b83.0/?board=7.0', '/nivel_web-b83.0/#msg456', '/index.php?board=83.0#anything'];
+  for (const path of invalid) assert.throws(() => boardReference('https://foro.elhacker.net' + path), { code: 'INVALID_URL' }, path);
+});
+
 test('link extraction allows inert HTTP references but excludes credentials, script and control URLs', () => {
   assert.equal(publicLink('/nivel_web-b83.0/'), 'https://foro.elhacker.net/nivel_web-b83.0/');
   assert.equal(publicLink('https://owasp.org/test'), 'https://owasp.org/test');

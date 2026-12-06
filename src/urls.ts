@@ -19,22 +19,29 @@ function inputUrl(input: string): URL {
   url.protocol = 'https:';
   return url;
 }
+function referenceQuery(url: URL, key: 'topic' | 'board'): URLSearchParams {
+  const query = new URLSearchParams(url.search.slice(1).replace(/;/g, '&'));
+  if ([...query.keys()].some(name => name !== key) || query.getAll(key).length > 1) throw new ForumError('INVALID_URL', 'Reference URLs cannot include duplicate selectors, actions, sessions or other query parameters.');
+  if (url.pathname !== '/index.php' && query.size > 0) throw new ForumError('INVALID_URL', 'Friendly reference URLs cannot also contain a query selector.');
+  return query;
+}
 export function topicReference(input: number | string): TopicReference {
   if (/^\d+$/.test(String(input))) return { id: id(input, 'topic'), offset: 0, messageId: null };
   const url = inputUrl(String(input));
-  const query = new URLSearchParams(url.search.slice(1).replace(/;/g, '&'));
-  if ([...query.keys()].some(k => k !== 'topic')) throw new ForumError('INVALID_URL', 'Topic URLs cannot include actions, sessions or other query parameters.');
+  const query = referenceQuery(url, 'topic');
   const value = url.pathname === '/index.php' ? query.get('topic') : null;
-  const match = value?.match(/^(\d+)\.(\d+|msg\d+)$/) ?? url.pathname.match(/-t(\d+)\.(\d+|msg\d+)\.html(?:;msg\d+)?$/);
+  const match = value?.match(/^(\d+)\.(\d+|msg\d+)$/) ?? url.pathname.match(/-t(\d+)\.(\d+|msg\d+)\.html(?:;msg(\d+))?$/);
   if (!match) throw new ForumError('INVALID_URL', 'Expected an elhacker topic URL or numeric topic ID.');
-  const message = /msg(\d+)/.exec(match[2] ?? '') ?? /;msg(\d+)/.exec(url.pathname) ?? /^#msg(\d+)$/.exec(url.hash);
-  return { id: id(match[1]!, 'topic'), offset: /^\d+$/.test(match[2]!) ? offset(Number(match[2])) : 0, messageId: message ? id(message[1]!, 'message') : null };
+  if (url.hash && !/^#msg\d+$/.test(url.hash)) throw new ForumError('INVALID_URL', 'Topic fragments must identify an exact message as #msgID.');
+  const markers = [/^msg(\d+)$/.exec(match[2] ?? '')?.[1], match[3], /^#msg(\d+)$/.exec(url.hash)?.[1]].filter((marker): marker is string => marker !== undefined).map(marker => id(marker, 'message'));
+  if (new Set(markers).size > 1) throw new ForumError('INVALID_URL', 'The topic URL contains conflicting exact message identifiers.');
+  return { id: id(match[1]!, 'topic'), offset: /^\d+$/.test(match[2]!) ? offset(Number(match[2])) : 0, messageId: markers[0] ?? null };
 }
 export function boardReference(input: number | string): { id: number; offset: number } {
   if (/^\d+$/.test(String(input))) return { id: id(input, 'board'), offset: 0 };
   const url = inputUrl(String(input));
-  const query = new URLSearchParams(url.search.slice(1).replace(/;/g, '&'));
-  if ([...query.keys()].some(k => k !== 'board')) throw new ForumError('INVALID_URL', 'Board URLs cannot include actions, sessions or other query parameters.');
+  const query = referenceQuery(url, 'board');
+  if (url.hash) throw new ForumError('INVALID_URL', 'Board URLs cannot include fragments.');
   const match = url.pathname === '/index.php' ? query.get('board')?.match(/^(\d+)\.(\d+)$/) : url.pathname.match(/-b(\d+)\.(\d+)\/$/);
   if (!match) throw new ForumError('INVALID_URL', 'Expected an elhacker board URL or numeric board ID.');
   return { id: id(match[1]!, 'board'), offset: offset(Number(match[2])) };
