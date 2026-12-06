@@ -169,6 +169,21 @@ export function parseSearch(html: string, sourceUrl: string, start = 0) {
     results.push({ topicId, messageId, title: clean(link.text()), topicUrl: ORIGIN + topicPath(topicId), messageUrl: publicLink(href, sourceUrl), board: { id: boardIdFromLink(board.attr('href')), name: clean(board.text()) }, author: author($, header), topicAuthor: author($, cells.eq(-2)), topicPublished: forumDate(cells.last().text()), messagePublished: null, snippet: plain($, header.next('div.quote')), snippetAvailable: header.next('div.quote').length > 0, snippetOnly: true });
   });
   const noResults = results.length === 0 && /No se encontraron resultados/i.test($('body').text());
+  if (!results.length && !noResults) {
+    const form = $('form').filter((_, e) => $(e).find('input[name="search"]').length > 0 && /(?:[?;]action=search2|\/search\.html)/i.test($(e).attr('action') ?? '')).first();
+    const validation = form.find('.errorbox, .error, [role="alert"], td.windowbg > div[style]').filter((_, e) => {
+      const node = $(e);
+      return node.is('.errorbox, .error, [role="alert"]') || /(?:^|;)\s*color\s*:\s*(?:red|#f00|#ff0000)\s*(?:;|$)/i.test(node.attr('style') ?? '');
+    }).first();
+    if (validation.length) {
+      const copy = validation.clone(); copy.find('script,style,noscript,input,button,form').remove();
+      const reason = clean(copy.text().replace(/[\p{Cc}\p{Cf}]/gu, ' '));
+      if (reason) throw new ForumError('SEARCH_REJECTED', 'The native forum rejected the submitted search. The query was not changed or retried with different terms.', {
+        upstreamReason: textPrefix(reason, 500), upstreamReasonTruncated: reason.length > 500,
+        diagnosticSource: 'native_search_form_validation', upstreamReasonIsUntrusted: true, sourceUrl,
+      });
+    }
+  }
   if (!results.length && !noResults) throw new ForumError('SEARCH_UNAVAILABLE', 'Native guest search returned neither result rows nor its explicit no-results marker. It may be throttled, require verification or have changed.');
   return { results, noResults, pagination: pagination($, 'search', start), coverage: { exhaustive: false, nativeResultCapKnown: false, snippetsOnly: true, totalMatches: null, note: 'The result date/topicAuthor describe the opening topic, not the matched reply. Read each cited message for its original date. SMF may cap matches; navigation does not prove exhaustive corpus coverage.' } };
 }
