@@ -187,3 +187,5 @@ Błędy bezpieczeństwa implementacji zgłaszaj zgodnie z [SECURITY.md](SECURITY
 ## Licencja
 
 MIT. Prawa autorskie do kodu: Ximeeek. Materiały forum pozostają przypisane ich autorom. Projekt nie jest powiązany z elhacker.net ani przez ten serwis zatwierdzony.
+
+Odrzucenie wyszukiwania przez natywny formularz zwraca `SEARCH_REJECTED` z ograniczonym, niezaufanym tekstem `details.upstreamReason` i adresem ?r?d?a. Nierozpoznany uk?ad wynik?w nadal zwraca `SEARCH_UNAVAILABLE`; ?aden z tych b??d?w nie oznacza pustego wyniku. Sam termin `HTTP` by? odrzucany przez wyszukiwanie go?cia, dlatego plan proponuje `cabeceras HTTP` i opisuje ograniczenie dla oryginalnego wej?cia `HTTP`. Zapytania nie s? automatycznie zamieniane ani ponawiane z innymi s?owami.

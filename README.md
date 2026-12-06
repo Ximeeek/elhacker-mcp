@@ -146,7 +146,7 @@ Settings come from the server process environment. **`.env` files are not loaded
 | `ELHACKER_MAX_CACHE_ENTRIES` | `100` | `0–500`; zero disables cache storage |
 | `ELHACKER_USER_AGENT` | `elhacker-mcp/0.1.0 (read-only public research)` | At most 256 characters; no control characters |
 
-Requests run serially, with pacing applied to network requests including redirects. An individual page read can require several requests. The timeout applies per attempt, not to the whole MCP session. The default 1.5-second interval is a local courtesy setting, **not a promise that the forum allows 40 requests per minute**. HTTP 429 and applicable 5xx responses use bounded retries; `Retry-After` establishes a shared cooldown. Long requested waits are reported for the caller to respect rather than triggering an unbounded sleep.
+Requests run serially, with pacing applied to network requests including redirects. An individual page read can require several requests. The read timeout covers its entire queue wait, pacing, redirects, retries and body download; it is capped at 75 seconds even when the configured value is higher. Every MCP read also shares one 75-second operation deadline across composed reads. Cancellation removes queued work and aborts active fetches/body streams when no other coalesced caller remains. A cancelled caller does not cancel a peer using the same read. Batch reads retain successful pages, label the failed input, and return `coverage.stoppedReason`, `unattemptedInputs` and an explicit continuation; timeout/cancellation continuations retry the interrupted input before unattempted inputs. The default 1.5-second interval is a local courtesy setting, **not a promise that the forum allows 40 requests per minute**. HTTP 429 and applicable 5xx responses use bounded retries; `Retry-After` establishes a shared cooldown. Long requested waits are reported for the caller to respect rather than triggering an unbounded sleep.
 
 The transport allows at most 32 pending distinct reads and follows at most three validated redirects. Fetches stay on the fixed forum origin and allowlisted public GET routes. It stores neither login sessions nor cookies.
 
@@ -194,3 +194,5 @@ Report implementation vulnerabilities through [SECURITY.md](SECURITY.md). Contri
 ## License
 
 MIT. Copyright Ximeeek. Forum material remains attributable to its respective authors. This project is not affiliated with or endorsed by elhacker.net.
+
+Native search validation failures return `SEARCH_REJECTED` with a bounded, untrusted `details.upstreamReason` and its source URL. Unknown result markup remains `SEARCH_UNAVAILABLE`; neither case is an empty successful search. Bare `HTTP` has been rejected by native guest search, so curated plans use `cabeceras HTTP` and qualify an exact original `HTTP` input. Submitted queries are never silently replaced or retried with different terms.

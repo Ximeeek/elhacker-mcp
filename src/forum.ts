@@ -132,7 +132,8 @@ export class ForumClient {
           if (['RATE_LIMITED', 'ACCESS_DENIED', 'CHALLENGE_REQUIRED', 'UPSTREAM_UNAVAILABLE', 'CANCELLED', 'TIMEOUT'].includes(details.code)) { stoppedReason = details.code; break; }
         }
       }
-      return { requested: options.topics.length, attempted: results.length, results, coverage: { pagesPerTopic: 1, exhaustive: false, completed: results.length === options.topics.length && stoppedReason === null, stoppedReason, unattemptedInputs: options.topics.slice(results.length), continuation: results.length < options.topics.length ? { tool: 'read_topics', arguments: { topics: options.topics.slice(results.length), ...(options.maxContentChars === undefined ? {} : { maxContentChars: options.maxContentChars }), ...(options.fresh === undefined ? {} : { fresh: options.fresh }) } } : null } };
+      const resumeIndex = stoppedReason === 'TIMEOUT' || stoppedReason === 'CANCELLED' ? Math.max(0, results.length - 1) : results.length;
+      return { requested: options.topics.length, attempted: results.length, results, coverage: { pagesPerTopic: 1, exhaustive: false, completed: results.length === options.topics.length && stoppedReason === null, stoppedReason, unattemptedInputs: options.topics.slice(results.length), continuation: resumeIndex < options.topics.length ? { tool: 'read_topics', arguments: { topics: options.topics.slice(resumeIndex), ...(options.maxContentChars === undefined ? {} : { maxContentChars: options.maxContentChars }), ...(options.fresh === undefined ? {} : { fresh: options.fresh }) } } : null } };
     } finally { scope.close(); }
   }
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Forward real MCP cancellation through forum orchestration, a removable bounded queue, fetches and body streams; isolate coalesced callers and bound complete reads/tool batches with resumable partial results.
+- Preserve bounded native search-form validation reasons as `SEARCH_REJECTED`, distinguish unknown markup, and replace or qualify rejected bare-HTTP planner vocabulary.
+
 - Preserve Unicode scalar boundaries throughout UTF-16 content windows, excerpts, metadata and shared budgets, with exact continuation recovery.
 - Reject duplicate board/topic selectors, conflicting exact-message markers and unsupported fragments before fetching.
 - Expose machine-readable search-filter assurance and warn that upstream age constraints may be ignored; never substitute topic-opening dates for matched-message dates.

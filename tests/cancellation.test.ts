@@ -177,6 +177,6 @@ test('batch shares one deadline and retains successful pages with explicit conti
   const result = await forum.readTopics({ topics: [1, 2, 3] });
   assert.equal(result.results[0]?.ok, true); assert.equal(result.results[1]?.error?.code, 'TIMEOUT');
   assert.equal(calls, 2); assert.equal(result.coverage.stoppedReason, 'TIMEOUT');
-  assert.deepEqual(result.coverage.unattemptedInputs, [3]); assert.deepEqual(result.coverage.continuation?.arguments.topics, [3]);
+  assert.deepEqual(result.coverage.unattemptedInputs, [3]); assert.deepEqual(result.coverage.continuation?.arguments.topics, [2, 3]);
   assert.equal(result.coverage.completed, false); assert.equal(http.status().inFlightRequests, 0);
 });
