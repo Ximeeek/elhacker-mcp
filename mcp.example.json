@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "elhacker": {
+      "command": "node",
+      "args": ["/absolute/path/to/elhacker-mcp/dist/cli.js", "serve"],
+      "env": {
+        "ELHACKER_REQUEST_INTERVAL_MS": "1500"
+      }
+    }
+  }
+}
