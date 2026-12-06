@@ -1,0 +1,242 @@
+{
+  "checkedAt": "2026-12-06T17:39:10.132Z",
+  "transport": "real_child_process_stdio",
+  "endpoint": "https://foro.elhacker.net",
+  "publicOnly": true,
+  "cacheTtlMsForSmoke": 300000,
+  "result": "passed",
+  "passed": 21,
+  "checks": [
+    {
+      "name": "stdio initialization and read-only tool discovery",
+      "ok": true,
+      "details": {
+        "tools": [
+          "forum_status",
+          "list_boards",
+          "list_topics",
+          "search_forum",
+          "read_topic",
+          "read_post",
+          "read_topics",
+          "recent_posts",
+          "extract_references",
+          "research_plan"
+        ]
+      }
+    },
+    {
+      "name": "research guide resource and topic prompt",
+      "ok": true
+    },
+    {
+      "name": "curated bilingual plan is explicitly offline",
+      "ok": true,
+      "details": {
+        "queries": 10
+      }
+    },
+    {
+      "name": "real live access and ISO-8859-1 decoding",
+      "ok": true,
+      "details": {
+        "source": {
+          "url": "https://foro.elhacker.net/nivel_web-b83.0/",
+          "fetchedAt": "2026-12-06T17:38:33.895Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        },
+        "requestIntervalMs": 1500
+      }
+    },
+    {
+      "name": "discover nested boards and editorial relevance",
+      "ok": true,
+      "details": {
+        "publicBoards": 47,
+        "cacheHit": true
+      }
+    },
+    {
+      "name": "browse native board page with pinned and continuation",
+      "ok": true,
+      "details": {
+        "topics": 45,
+        "nextOffset": 45
+      }
+    },
+    {
+      "name": "board continuation changes topic set",
+      "ok": true,
+      "details": {
+        "topics": 45,
+        "source": {
+          "url": "https://foro.elhacker.net/nivel_web-b83.45/",
+          "fetchedAt": "2026-12-06T17:38:38.433Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "native board-scoped search returns message citations",
+      "ok": true,
+      "details": {
+        "results": 25,
+        "source": {
+          "url": "https://foro.elhacker.net/index.php?action=search2;search=XSS;advanced=1;searchtype=1;userspec=%2A;minage=0;maxage=9999;sort=relevance%7Cdesc;start=0;brd[83]=83",
+          "fetchedAt": "2026-12-06T17:38:40.233Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "native search continuation preserves filter and advances",
+      "ok": true,
+      "details": {
+        "results": 25
+      }
+    },
+    {
+      "name": "age-constrained search discloses unverified native filter effectiveness",
+      "ok": true,
+      "details": {
+        "results": 5,
+        "filterAssurance": {
+          "nativeParametersSent": true,
+          "upstreamApplicationVerified": false,
+          "age": {
+            "status": "unverified",
+            "warningCode": "UPSTREAM_AGE_FILTER_UNVERIFIED",
+            "knownUpstreamFailures": true,
+            "matchedMessageDatesAvailable": false,
+            "topicOpeningDatesUsedForFiltering": false
+          },
+          "otherFilters": {
+            "status": "sent_unverified",
+            "fields": [
+              "boardIds",
+              "titleOnly",
+              "match",
+              "sort",
+              "author"
+            ]
+          },
+          "localPostFilteringApplied": false
+        },
+        "source": {
+          "url": "https://foro.elhacker.net/index.php?action=search2;search=OAuth;advanced=1;searchtype=1;userspec=%23%21drvy;minage=0;maxage=1;sort=ID_MSG%7Cdesc;start=0;brd[7]=7",
+          "fetchedAt": "2026-12-06T17:38:43.034Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "Spanish search accents use legacy percent bytes",
+      "ok": true,
+      "details": {
+        "results": 25,
+        "source": {
+          "url": "https://foro.elhacker.net/index.php?action=search2;search=programaci%F3n;advanced=1;searchtype=1;userspec=%2A;minage=0;maxage=9999;sort=relevance%7Cdesc;start=0;subject_only=1",
+          "fetchedAt": "2026-12-06T17:38:44.552Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "explicit no-match response is not a parser failure",
+      "ok": true
+    },
+    {
+      "name": "read dated topic page with code and exact IDs",
+      "ok": true,
+      "details": {
+        "messages": 10,
+        "firstMessage": 1330367,
+        "source": {
+          "url": "https://foro.elhacker.net/nivel_web/auditoria_de_seguridad_hacia_simple_machines_forum_20-t271199.0.html",
+          "fetchedAt": "2026-12-06T17:38:50.818Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "later topic page uses actual reply positions",
+      "ok": true,
+      "details": {
+        "messages": 4,
+        "ids": [
+          1358140,
+          1358146,
+          1358152,
+          1419505
+        ]
+      }
+    },
+    {
+      "name": "exact later message overrides misleading SEO offset",
+      "ok": true,
+      "details": {
+        "message": 1358140,
+        "offset": 40,
+        "source": {
+          "url": "https://foro.elhacker.net/nivel_web/auditoria_de_seguridad_hacia_simple_machines_forum_20-t271199.0.html;msg1358140",
+          "fetchedAt": "2026-12-06T17:38:59.485Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "exact historical message edit metadata excludes duplicate/presence text",
+      "ok": true,
+      "details": {
+        "message": 2243088,
+        "editRecord": "Última modificación: 28 Mayo 2021, 08:30 am por #!drvy",
+        "source": {
+          "url": "https://foro.elhacker.net/desarrollo_web/error_al_crear_token_en_la_api_de_google_drive-t510427.0.html;msg2243088",
+          "fetchedAt": "2026-12-06T17:39:04.072Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "long-message continuation recovers distinct character windows",
+      "ok": true
+    },
+    {
+      "name": "bounded multi-topic comparisons retain provenance",
+      "ok": true
+    },
+    {
+      "name": "RSS is live board-scoped recent activity",
+      "ok": true,
+      "details": {
+        "messages": 3,
+        "source": {
+          "url": "https://foro.elhacker.net/index.php?action=.xml;sa=recent;type=rss2;limit=3;board=83",
+          "fetchedAt": "2026-12-06T17:39:10.086Z",
+          "cacheHit": false,
+          "encoding": "windows-1252"
+        }
+      }
+    },
+    {
+      "name": "reference extraction preserves source and stays inert",
+      "ok": true,
+      "details": {
+        "references": 56,
+        "nextReferenceOffset": null
+      }
+    },
+    {
+      "name": "off-origin and unencodable query errors stay explicit",
+      "ok": true
+    }
+  ]
+}

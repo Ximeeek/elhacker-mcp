@@ -1,0 +1,372 @@
+{
+  "checkedAt": "2026-12-06T17:39:46.158Z",
+  "transport": "real_child_process_stdio",
+  "auditCase": "EL065",
+  "arguments": {
+    "boardId": 83,
+    "limit": 30,
+    "maxContentChars": 10000,
+    "fresh": true
+  },
+  "result": "passed",
+  "source": {
+    "url": "https://foro.elhacker.net/index.php?action=.xml;sa=recent;type=rss2;limit=30;board=83",
+    "fetchedAt": "2026-12-06T17:39:46.125Z",
+    "cacheHit": false,
+    "encoding": "windows-1252"
+  },
+  "coverage": {
+    "exhaustive": false,
+    "recentWindowOnly": true,
+    "sourceBodiesMayBeAbbreviated": true,
+    "localTruncationScope": "received_rss_descriptions",
+    "note": "RSS is a recent message window, not full-text search or complete topic history. Individual descriptions can abbreviate original messages even when local contentTruncated is false. Follow each item sourceBody.recovery for the original source message."
+  },
+  "items": [
+    {
+      "topicId": 507362,
+      "messageId": 2285838,
+      "url": "https://foro.elhacker.net/nivel_web/security_series_xss_cross_site_scripting-t507362.0.html;msg2285838#msg2285838",
+      "receivedDescriptionCharacters": 2022,
+      "returnedCharacters": 2022,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 507362,
+            "messageId": 2285838
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 523709,
+      "messageId": 2284605,
+      "url": "https://foro.elhacker.net/nivel_web/bitacora_de_ruta_de_aprendizaje_de_bug_bounty_en_busca_de_los_primeros_1000-t523709.0.html;msg2284605#msg2284605",
+      "receivedDescriptionCharacters": 2452,
+      "returnedCharacters": 2452,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 523709,
+            "messageId": 2284605
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 523709,
+      "messageId": 2284598,
+      "url": "https://foro.elhacker.net/nivel_web/bitacora_de_ruta_de_aprendizaje_de_bug_bounty_en_busca_de_los_primeros_1000-t523709.0.html;msg2284598#msg2284598",
+      "receivedDescriptionCharacters": 2491,
+      "returnedCharacters": 2491,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 523709,
+            "messageId": 2284598
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 142203,
+      "messageId": 2282268,
+      "url": "https://foro.elhacker.net/nivel_web/sql_injection_para_principiantes_ejemplos_en_aplicaciones_reales-t142203.0.html;msg2282268#msg2282268",
+      "receivedDescriptionCharacters": 25,
+      "returnedCharacters": 25,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 142203,
+            "messageId": 2282268
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 507362,
+      "messageId": 2282267,
+      "url": "https://foro.elhacker.net/nivel_web/security_series_xss_cross_site_scripting-t507362.0.html;msg2282267#msg2282267",
+      "receivedDescriptionCharacters": 25,
+      "returnedCharacters": 25,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 507362,
+            "messageId": 2282267
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 518526,
+      "messageId": 2275316,
+      "url": "https://foro.elhacker.net/nivel_web/sqlmap_reanudar_consulta_con_sessionsqlite-t518526.0.html;msg2275316#msg2275316",
+      "receivedDescriptionCharacters": 1007,
+      "returnedCharacters": 1007,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 518526,
+            "messageId": 2275316
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 216701,
+      "messageId": 2273915,
+      "url": "https://foro.elhacker.net/nivel_web/xss_mas_alla_del_alert_by_tecn0x-t216701.0.html;msg2273915#msg2273915",
+      "receivedDescriptionCharacters": 14,
+      "returnedCharacters": 14,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 216701,
+            "messageId": 2273915
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 518526,
+      "messageId": 2271979,
+      "url": "https://foro.elhacker.net/nivel_web/sqlmap_reanudar_consulta_con_sessionsqlite-t518526.0.html;msg2271979#msg2271979",
+      "receivedDescriptionCharacters": 1197,
+      "returnedCharacters": 1197,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 518526,
+            "messageId": 2271979
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 466686,
+      "messageId": 2270000,
+      "url": "https://foro.elhacker.net/nivel_web/container_vulnerabilities-t466686.0.html;msg2270000#msg2270000",
+      "receivedDescriptionCharacters": 1431,
+      "returnedCharacters": 1431,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 466686,
+            "messageId": 2270000
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 471232,
+      "messageId": 2269999,
+      "url": "https://foro.elhacker.net/nivel_web/buscar_bugs_en_mi_servidor_web-t471232.0.html;msg2269999#msg2269999",
+      "receivedDescriptionCharacters": 1564,
+      "returnedCharacters": 1564,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 471232,
+            "messageId": 2269999
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 473450,
+      "messageId": 2269998,
+      "url": "https://foro.elhacker.net/nivel_web/como_me_doy_cuenta_de_vulnerabilidad-t473450.0.html;msg2269998#msg2269998",
+      "receivedDescriptionCharacters": 1595,
+      "returnedCharacters": 1595,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 473450,
+            "messageId": 2269998
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 473969,
+      "messageId": 2269997,
+      "url": "https://foro.elhacker.net/nivel_web/ayuda_con_fireforce-t473969.0.html;msg2269997#msg2269997",
+      "receivedDescriptionCharacters": 245,
+      "returnedCharacters": 245,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 473969,
+            "messageId": 2269997
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 474092,
+      "messageId": 2269996,
+      "url": "https://foro.elhacker.net/nivel_web/vulnerabilidades_visibles_en_el_codigo_client_side-t474092.0.html;msg2269996#msg2269996",
+      "receivedDescriptionCharacters": 1693,
+      "returnedCharacters": 1693,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 474092,
+            "messageId": 2269996
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 486918,
+      "messageId": 2269995,
+      "url": "https://foro.elhacker.net/nivel_web/duda_fiddler-t486918.0.html;msg2269995#msg2269995",
+      "receivedDescriptionCharacters": 510,
+      "returnedCharacters": 510,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 486918,
+            "messageId": 2269995
+          },
+          "exactMessage": true
+        }
+      }
+    },
+    {
+      "topicId": 507362,
+      "messageId": 2267434,
+      "url": "https://foro.elhacker.net/nivel_web/security_series_xss_cross_site_scripting-t507362.0.html;msg2267434#msg2267434",
+      "receivedDescriptionCharacters": 176,
+      "returnedCharacters": 176,
+      "localContentTruncated": false,
+      "nextContentOffset": null,
+      "sourceBody": {
+        "kind": "rss_excerpt",
+        "complete": null,
+        "completeness": "unknown",
+        "localWindowScope": "received_rss_description",
+        "recovery": {
+          "tool": "read_post",
+          "arguments": {
+            "topic": 507362,
+            "messageId": 2267434
+          },
+          "exactMessage": true
+        }
+      }
+    }
+  ]
+}

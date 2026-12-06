@@ -2,6 +2,8 @@
 
 Checked on **2026-12-06**: TypeScript checking/build and **69 offline tests passed**; **19 real child-process stdio acceptance checks passed** against public live forum content. The live evidence report is linked below. GitHub Actions reports cross-platform results separately.
 
+The later [audit repair run](audit-repairs.md) on the same date passed **91 offline tests**, TypeScript checking/build, **21 expanded real child-process stdio checks** and a separate exact EL065 RSS replay. It additionally covers Unicode-safe evidence windows, contradictory reference rejection, machine-readable upstream filter assurance, RSS source completeness and isolated edit metadata. Its reports remain separate from the original baseline evidence below.
+
 Run the offline checks with:
 
 ```sh

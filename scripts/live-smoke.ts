@@ -74,6 +74,16 @@ try {
     assert.equal(result.pagination.offset, 25); assert.ok(result.results.length);
     assert.ok(result.results.some((r: any) => !matchIds.includes(r.messageId))); return { results: result.results.length };
   });
+  await check('age-constrained search discloses unverified native filter effectiveness', async () => {
+    const result = await call('search_forum', { query: 'OAuth', boardIds: [7], author: '#!drvy', minAgeDays: 0, maxAgeDays: 1, sort: 'newest' });
+    assert.equal(result.requestedFilters.maxAgeDays, 1);
+    assert.equal(result.filterAssurance.age.status, 'unverified');
+    assert.equal(result.filterAssurance.age.matchedMessageDatesAvailable, false);
+    assert.equal(result.filterAssurance.localPostFilteringApplied, false);
+    assert.ok(result.warnings.some((warning: any) => warning.code === 'UPSTREAM_AGE_FILTER_UNVERIFIED'));
+    assert.ok(result.results.every((result: any) => result.messagePublished === null));
+    return { results: result.results.length, filterAssurance: result.filterAssurance, source: result.source };
+  });
   await check('Spanish search accents use legacy percent bytes', async () => {
     const result = await call('search_forum', { query: 'programación', titleOnly: true });
     assert.ok(result.results.length); assert.match(result.source.url, /programaci%F3n/);
@@ -102,6 +112,15 @@ try {
     assert.equal(result.message.id, 1358140); assert.equal(result.page.offset, 40);
     return { message: result.message.id, offset: result.page.offset, source: result.source };
   });
+  await check('exact historical message edit metadata excludes duplicate/presence text', async () => {
+    const result = await call('read_post', { topic: 510427, messageId: 2243088, maxContentChars: 100, fresh: false });
+    assert.equal(result.message.id, 2243088);
+    assert.equal(result.message.published.localDateTime, '2021-05-28T08:27:00');
+    assert.match(result.message.modifiedRaw, /Última modificación: 28 Mayo 2021, 08:30 am/);
+    assert.equal((result.message.modifiedRaw.match(/Última modificación/g) ?? []).length, 1);
+    assert.doesNotMatch(result.message.modifiedRaw, /En línea/);
+    return { message: result.message.id, editRecord: result.message.modifiedRaw, source: result.source };
+  });
   await check('long-message continuation recovers distinct character windows', async () => {
     const first = await call('read_post', { topic: 271199, messageId: firstMessage, maxContentChars: 100, fresh: false });
     const next = first.message.body.coverage.nextContentOffset; assert.equal(next, 100);
@@ -115,6 +134,15 @@ try {
   await check('RSS is live board-scoped recent activity', async () => {
     const result = await call('recent_posts', { boardId: 83, limit: 3, maxContentChars: 100 });
     assert.ok(result.items.length > 0 && result.items.length <= 3); assert.equal(result.coverage.recentWindowOnly, true);
+    assert.equal(result.coverage.sourceBodiesMayBeAbbreviated, true);
+    for (const item of result.items) {
+      assert.equal(item.sourceBody.kind, 'rss_excerpt');
+      assert.equal(item.sourceBody.complete, null);
+      assert.equal(item.sourceBody.completeness, 'unknown');
+      assert.equal(item.sourceBody.recovery.tool, 'read_post');
+      assert.equal(item.sourceBody.recovery.exactMessage, true);
+      assert.equal(item.sourceBody.recovery.arguments.messageId, item.messageId);
+    }
     return { messages: result.items.length, source: result.source };
   });
   await check('reference extraction preserves source and stays inert', async () => {
@@ -125,7 +153,7 @@ try {
     return { references: result.items.length, nextReferenceOffset: result.coverage.nextReferenceOffset };
   });
   await check('off-origin and unencodable query errors stay explicit', async () => {
-    for (const [name, args, code] of [['read_topic', { topic: 'https://example.com/topic/1' }, 'INVALID_URL'], ['search_forum', { query: '漏洞测试' }, 'UNSUPPORTED_QUERY_ENCODING']] as const) {
+    for (const [name, args, code] of [['read_topic', { topic: 'https://example.com/topic/1' }, 'INVALID_URL'], ['read_post', { topic: 'https://foro.elhacker.net/index.php?topic=123.msg456#msg789' }, 'INVALID_URL'], ['list_topics', { board: 'https://foro.elhacker.net/index.php?board=83.0;board=7.0' }, 'INVALID_URL'], ['search_forum', { query: '漏洞测试' }, 'UNSUPPORTED_QUERY_ENCODING']] as const) {
       const result = await client.callTool({ name, arguments: args });
       assert.equal(result.isError, true); assert.equal((result.structuredContent as any).error.code, code);
     }

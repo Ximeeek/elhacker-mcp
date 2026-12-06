@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Preserve Unicode scalar boundaries throughout UTF-16 content windows, excerpts, metadata and shared budgets, with exact continuation recovery.
+- Reject duplicate board/topic selectors, conflicting exact-message markers and unsupported fragments before fetching.
+- Expose machine-readable search-filter assurance and warn that upstream age constraints may be ignored; never substitute topic-opening dates for matched-message dates.
+- Distinguish RSS source excerpts of unknown completeness from local clipping and supply explicit `read_post` recovery coordinates.
+- Isolate one original edit annotation without nested duplication or online-presence text.
+
 ## 0.1.0 — 2026-12-06
 
 - Add anonymous live HTML/RSS access to the public elhacker.net forum through a TypeScript stdio MCP server.
