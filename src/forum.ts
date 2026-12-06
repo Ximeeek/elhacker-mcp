@@ -73,7 +73,18 @@ export class ForumClient {
     const parsed = parseSearch(response.html, response.sourceUrl, options.start ?? 0);
     const limit = integer(options.maxSnippetChars ?? 1500, 100, 5000, 'maxSnippetChars');
     const results = parsed.results.map(result => { const snippet = textPrefix(result.snippet, limit); return { ...result, snippet, snippetOriginalLength: result.snippet.length, snippetTruncated: snippet.length < result.snippet.length }; });
-    return { query: options.query.trim(), requestedFilters: { boardIds: options.boardIds ?? [], titleOnly: options.titleOnly ?? false, match: options.match ?? 'all', sort: options.sort ?? 'relevance', minAgeDays: options.minAgeDays ?? 0, maxAgeDays: options.maxAgeDays ?? 9999, author: options.author ?? '*' }, ...parsed, results, source: source(response) };
+    return {
+      query: options.query.trim(),
+      requestedFilters: { boardIds: options.boardIds ?? [], titleOnly: options.titleOnly ?? false, match: options.match ?? 'all', sort: options.sort ?? 'relevance', minAgeDays: options.minAgeDays ?? 0, maxAgeDays: options.maxAgeDays ?? 9999, author: options.author ?? '*' },
+      filterAssurance: {
+        nativeParametersSent: true, upstreamApplicationVerified: false,
+        age: { status: 'unverified', warningCode: 'UPSTREAM_AGE_FILTER_UNVERIFIED', knownUpstreamFailures: true, matchedMessageDatesAvailable: false, topicOpeningDatesUsedForFiltering: false },
+        otherFilters: { status: 'sent_unverified', fields: ['boardIds', 'titleOnly', 'match', 'sort', 'author'] },
+        localPostFilteringApplied: false,
+      },
+      warnings: [{ code: 'UPSTREAM_AGE_FILTER_UNVERIFIED', message: 'The native forum has returned messages outside requested age bounds. These parameters were sent, but their effect is unverified. Search dates describe topic openings, not matched replies. Use read_post for each exact message date before applying a date constraint.' }],
+      ...parsed, results, source: source(response),
+    };
   }
 
   private async rawTopic(input: number | string, options: { start?: number; messageId?: number; fresh?: boolean } = {}) {
