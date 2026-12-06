@@ -119,6 +119,8 @@ The character stream is **message text, then code blocks, then quotations**. Bod
 
 Online results carry `source.url`, `source.fetchedAt`, `source.cacheHit` and `source.encoding`. Message timestamps preserve the displayed Spanish text. `localDateTime`, when available, has **no timezone and no UTC claim**; the forum's displayed clock convention is not independently established. RSS timestamps can be normalized when the feed supplies a parseable timezone-bearing date. A recent board bump does not make the opening post recent.
 
+RSS descriptions can abbreviate an original message without any reliable trailing marker. Each item therefore has `sourceBody.kind: "rss_excerpt"`, `complete: null` and `completeness: "unknown"`. `body.coverage.contentTruncated` and the response's `contentTruncated` describe local clipping of the **received RSS description only**. A false value does not certify the original message is complete. Follow `sourceBody.recovery` to `read_post`; its `exactMessage` flag states whether the feed supplied an exact message selector. No extra message fetch is performed implicitly.
+
 ### Output bounds
 
 - Topic bodies default to 6,000 characters per message, with a 60,000-character aggregate topic content budget. `read_post` defaults to 12,000 characters. The MCP argument range for these tools is `100–50000` per message.

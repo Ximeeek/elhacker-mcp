@@ -112,6 +112,8 @@ Porządek strumienia znaków to **tekst wiadomości, bloki kodu, cytaty**. W tek
 
 Wyniki sieciowe zawierają `source.url`, `source.fetchedAt`, `source.cacheHit` i `source.encoding`. Daty wiadomości zachowują oryginalny hiszpański zapis. Pole `localDateTime`, jeśli da się je wyznaczyć, **nie ma strefy czasowej i nie oznacza UTC**. Konwencja zegara forum nie została niezależnie ustalona. Daty RSS można normalizować, jeżeli kanał podaje parsowalną datę ze strefą. Nowa odpowiedź nie zmienia wieku pierwszej wiadomości.
 
+Opisy RSS mogą skracać wiadomość bez wielokropka. Każda pozycja ma `sourceBody.kind: "rss_excerpt"`, `complete: null` i `completeness: "unknown"`. `body.coverage.contentTruncated` oraz `contentTruncated` odpowiedzi opisują tylko lokalne przycięcie otrzymanego opisu RSS. Wartość `false` nie potwierdza kompletności oryginalnej wiadomości. `sourceBody.recovery` wskazuje argumenty `read_post`, a `exactMessage` informuje, czy kanał podał dokładny identyfikator wiadomości. Nie pobieramy jej automatycznie.
+
 ### Ograniczenia odpowiedzi
 
 - Temat: domyślnie 6 000 znaków na wiadomość i 60 000 znaków łącznego budżetu treści. `read_post`: domyślnie 12 000 znaków. Schemat argumentu MCP pozwala na `100–50000` znaków na wiadomość.

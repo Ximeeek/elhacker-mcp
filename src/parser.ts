@@ -2,7 +2,7 @@ import { load, type CheerioAPI, type Cheerio } from 'cheerio';
 import type { AnyNode } from 'domhandler';
 import { ForumError } from './errors.js';
 import { textPrefix } from './text.js';
-import { ORIGIN, boardIdFromLink, publicLink, topicIdFromLink, topicPath } from './urls.js';
+import { ORIGIN, boardIdFromLink, publicLink, topicIdFromLink, topicPath, topicReference } from './urls.js';
 
 type Selection = Cheerio<AnyNode>;
 export const clean = (text: string): string => text.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
@@ -165,8 +165,17 @@ export function parseFeed(xml: string) {
   const items = $('channel > item').map((_, e) => {
     const el = $(e), url = publicLink(el.children('link').text()), title = el.children('title').text(), rawDate = el.children('pubDate').text();
     if (!url || !topicIdFromLink(url)) return null;
-    const message = /;msg(\d+)/.exec(url);
-    return { title, url, topicId: topicIdFromLink(url)!, messageId: message ? Number(message[1]) : null, publishedRaw: rawDate, publishedAt: Number.isFinite(Date.parse(rawDate)) ? new Date(rawDate).toISOString() : null, body: parseBody(el.children('description').text(), url) };
+    const reference = topicReference(url);
+    return {
+      title, url, topicId: reference.id, messageId: reference.messageId,
+      publishedRaw: rawDate, publishedAt: Number.isFinite(Date.parse(rawDate)) ? new Date(rawDate).toISOString() : null,
+      sourceBody: {
+        kind: 'rss_excerpt', complete: null, completeness: 'unknown',
+        localWindowScope: 'received_rss_description',
+        recovery: { tool: 'read_post', arguments: reference.messageId === null ? { topic: url } : { topic: reference.id, messageId: reference.messageId }, exactMessage: reference.messageId !== null },
+      },
+      body: parseBody(el.children('description').text(), url),
+    };
   }).get();
-  return { items, coverage: { exhaustive: false, recentWindowOnly: true, note: 'RSS is a recent message window, not full-text search or complete topic history.' } };
+  return { items, coverage: { exhaustive: false, recentWindowOnly: true, sourceBodiesMayBeAbbreviated: true, localTruncationScope: 'received_rss_descriptions', note: 'RSS is a recent message window, not full-text search or complete topic history. Individual descriptions can abbreviate original messages even when local contentTruncated is false. Follow each item sourceBody.recovery for the original source message.' } };
 }
