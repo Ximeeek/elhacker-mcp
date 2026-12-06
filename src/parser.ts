@@ -1,6 +1,7 @@
 import { load, type CheerioAPI, type Cheerio } from 'cheerio';
 import type { AnyNode } from 'domhandler';
 import { ForumError } from './errors.js';
+import { textPrefix } from './text.js';
 import { ORIGIN, boardIdFromLink, publicLink, topicIdFromLink, topicPath } from './urls.js';
 
 type Selection = Cheerio<AnyNode>;
@@ -31,9 +32,9 @@ export function parseBody(html: string, base: string): Body {
   const root = $('#body-root');
   root.find('script,style,noscript,iframe,object,embed,form').remove();
   const links = new Map<string, { url: string; text: string }>();
-  root.find('a[href]').each((_, e) => { if ($(e).parents('pre.geshi').length) return; const url = publicLink($(e).attr('href'), base); if (url && !links.has(url)) links.set(url, { url, text: clean($(e).text()).slice(0, 300) }); });
+  root.find('a[href]').each((_, e) => { if ($(e).parents('pre.geshi').length) return; const url = publicLink($(e).attr('href'), base); if (url && !links.has(url)) links.set(url, { url, text: textPrefix(clean($(e).text()), 300) }); });
   const media = new Map<string, { url: string; alt: string }>();
-  root.find('img[src]').each((_, e) => { const url = publicLink($(e).attr('src'), base); if (url) media.set(url, { url, alt: ($(e).attr('alt') ?? '').slice(0, 300) }); });
+  root.find('img[src]').each((_, e) => { const url = publicLink($(e).attr('src'), base); if (url) media.set(url, { url, alt: textPrefix($(e).attr('alt') ?? '', 300) }); });
   const codeBlocks: Body['codeBlocks'] = [];
   root.find('pre,div.code').filter((_, e) => $(e).parents('pre,div.code').length === 0).each((_, e) => {
     const el = $(e), language = (el.attr('class') ?? '').split(/\s+/).find(c => !['code', 'geshi'].includes(c)) ?? null;

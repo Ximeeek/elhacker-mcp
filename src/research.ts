@@ -1,4 +1,5 @@
 import { encodeSearch } from './urls.js';
+import { textPrefix } from './text.js';
 import { ForumError } from './errors.js';
 
 /** Curated navigation and query planning; nothing in this module performs I/O. */
@@ -118,9 +119,9 @@ export function planResearch(topic: string) {
     return query ? [query] : [];
   }));
   let inputEncodingSupported = true;
-  try { encodeSearch(clean.slice(0, 160)); } catch { inputEncodingSupported = false; }
+  try { encodeSearch(textPrefix(clean, 160)); } catch { inputEncodingSupported = false; }
   const variants = [
-    ...(clean.length >= 3 && inputEncodingSupported ? [{ query: clean.slice(0, 160), language: 'input' as const }] : []),
+    ...(clean.length >= 3 && inputEncodingSupported ? [{ query: textPrefix(clean, 160), language: 'input' as const }] : []),
     ...vocabulary,
   ];
   const seenQueries = new Set<string>();
